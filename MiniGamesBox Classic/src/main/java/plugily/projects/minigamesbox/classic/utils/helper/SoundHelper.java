@@ -24,19 +24,20 @@ import plugily.projects.minigamesbox.classic.arena.PluginArena;
 
 public class SoundHelper {
   public static void playArenaCountdown(PluginArena arena) {
-    if(arena.getTimer() > 3) {
-      return;
-    }
+    int timer = arena.getTimer();
     for(Player player : arena.getPlayers()) {
-      switch(arena.getTimer()) {
-        case 3:
-        case 2:
-        case 1:
-          XSound.BLOCK_NOTE_BLOCK_HAT.play(player);
-          break;
-        case 0:
-          XSound.BLOCK_NOTE_BLOCK_FLUTE.play(player);
-          break;
+      if (timer == 0) {
+        XSound.ENTITY_PLAYER_LEVELUP.play(player, 1.0f, 1.0f);
+      } else if (timer == 1) {
+        XSound.BLOCK_NOTE_BLOCK_PLING.play(player, 1.0f, 0.9f);
+      } else if (timer == 2) {
+        XSound.BLOCK_NOTE_BLOCK_PLING.play(player, 1.0f, 0.8f);
+      } else if (timer == 3) {
+        XSound.BLOCK_NOTE_BLOCK_PLING.play(player, 1.0f, 0.7f);
+      } else if (timer == 4) {
+        XSound.BLOCK_NOTE_BLOCK_PLING.play(player, 1.0f, 0.6f);
+      } else if (timer == 5 || (timer % 10 == 0 && timer > 0)) {
+        XSound.BLOCK_NOTE_BLOCK_PLING.play(player, 1.0f, 0.5f);
       }
     }
   }

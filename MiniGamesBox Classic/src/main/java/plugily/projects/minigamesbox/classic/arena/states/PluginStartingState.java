@@ -89,6 +89,7 @@ public class PluginStartingState implements ArenaStateHandler {
       for(Player player : arena.getPlayers()) {
         plugin.getSpecialItemManager().removeSpecialItemsOfStage(player, SpecialItem.DisplayStage.ENOUGH_PLAYERS_TO_START);
         plugin.getSpecialItemManager().addSpecialItemsOfStage(player, SpecialItem.DisplayStage.WAITING_FOR_PLAYERS);
+        VersionUtils.sendTitles(player, "", "§cCzekamy na więcej graczy...", 5, 40, 5);
       }
       arenaTimer = plugin.getConfig().getInt("Time-Manager.Waiting", 20);
       for(Player player : arena.getPlayers()) {
@@ -98,6 +99,18 @@ public class PluginStartingState implements ArenaStateHandler {
       plugin.getDebugger().performance("ArenaUpdate", "END 1 Arena {0} Running state {1} value for state {2} and time {3}", arena.getId(), IArenaState.STARTING, IArenaState, arenaTimer);
       return;
     }
+    if (timer > 0) {
+      if (timer == 1 || timer == 2 || timer == 3) {
+        for(Player player : arena.getPlayers()) {
+           VersionUtils.sendTitles(player, "§c" + timer, "§cPrzygotuj się!", 5, 20, 5);
+        }
+      } else if (timer == 4 || timer == 5 || timer % 10 == 0) {
+        for(Player player : arena.getPlayers()) {
+           VersionUtils.sendTitles(player, "§e" + timer, "§aSekund do startu!", 5, 20, 5);
+        }
+      }
+    }
+
     if(timer == 0 || arena.isForceStart()) {
       Bukkit.getPluginManager().callEvent(new PlugilyGameStartEvent(arena));
       arena.getBossbarManager().setProgress(1.0);
